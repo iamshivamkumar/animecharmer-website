@@ -64,7 +64,6 @@ h2{font-size:clamp(44px,4.2vw,80px)}
 .card .label b{gap:7px}
 .card .label b:before{width:6px;height:6px}
 [data-status="Available now"] b:before{background:#6ddab1}
-[data-status="Closed testing"] b:before{background:var(--gold)}
 .card h3{font:800 clamp(23px,1.85vw,34px)/1.06 Barlow,Arial,sans-serif;align-items:flex-start;gap:8px}
 .card h3 span{font:20px/1 Arial;color:#929aa5}
 .card:hover h3 span,.links a span{color:var(--red)}
@@ -128,3 +127,44 @@ dialog button{min-width:48px;font-size:26px}
 }
 @media(max-width:405px){.bar nav{gap:11px;font-size:12px}.brand{font-size:18px}.brand img{width:30px}.filters button{padding-inline:6px;font-size:11px}.actions a{padding-inline:6px;font-size:13px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Homepage game canvas */
+.canvas{--wide:min(92%,1600px)}
+.canvas #main{background:radial-gradient(circle,#ffffff13 1px,transparent 1.2px) center top/22px 22px}
+.canvas .row{margin-bottom:24px}
+.canvas .row h2{font-size:clamp(38px,3.3vw,60px)}
+.canvas .filters button{font-size:14px}
+.board{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
+.board .card{background:#16191f;border:1px solid #ffffff20;border-radius:16px;overflow:hidden;position:relative}
+.board .card:not(.hero):hover{border-color:var(--gold)}
+.board .card>a{height:100%;display:flex;flex-direction:column}
+.board .art{border-radius:0;flex:auto;position:relative;aspect-ratio:2.35}
+.board .art img{position:absolute;inset:0;height:100%}
+.board .card .label{font-size:12px;margin:16px 20px 6px}
+.board .card h3{margin:0 20px 19px;font-size:clamp(23px,2vw,34px)}
+.board .hero{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
+.board .hero:after{display:none}
+.board .hero h1{margin:0;font-size:inherit;overflow:hidden}
+.board .hero h1 a{display:block}
+.board .hero h1 img{width:100%}
+.board .feature-info{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 24px;flex:auto}
+.board .feature-info .label{margin:0 0 6px}
+.board .feature-info p{font-size:16px;max-width:52ch}
+.board .feature-info .btn{white-space:nowrap}
+.canvas #support,.canvas #privacy{background:var(--bg)}
+@media(max-width:1000px){
+.board{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.board .hero{grid-row:auto}
+.board .art{aspect-ratio:16/9}
+}
+@media(max-width:650px){
+.canvas #games{padding-top:24px}
+.canvas .filters{gap:5px;display:grid;grid-template-columns:1fr 1fr;width:100%}
+.canvas .filters button{background:#191c22;padding:8px 4px;border-radius:7px}
+.canvas .filters [aria-pressed=true]{background:#fff}
+.board{grid-template-columns:minmax(0,1fr)}
+.board .hero{grid-column:auto}
+.board .feature-info{flex-direction:column;align-items:stretch;padding:18px;gap:14px}
+.canvas .filters{grid-template-columns:auto auto auto}
+.canvas .filters button{font-size:clamp(12px,3.5vw,14px)}
+}
