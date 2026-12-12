@@ -11,3 +11,11 @@
 @media (max-width: 760px) {
   .mechanic-feature { display: block; }
 }
+
+#fort-reaver .game-image { aspect-ratio: auto; min-width: 0; }
+#fort-reaver .game-image img { position: absolute; inset: 0; }
+#fort-reaver .platform-label { background: var(--accent); }
+#fort-reaver .edition-links { margin-top: auto; }
+@media (max-width: 760px) {
+  #fort-reaver .game-image { aspect-ratio: 16 / 9; }
+}
